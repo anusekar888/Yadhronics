@@ -31,8 +31,11 @@ app.use(express.static(frontendPath));
 app.get('/', (req, res) => {
   res.sendFile(path.join(frontendPath, 'index.html'));
 });
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', time: new Date().toISOString() });
+});
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`YADHRONICS running at http://localhost:${PORT}`);
   console.log(`Admin login: ${process.env.ADMIN_EMAIL}`);
 });

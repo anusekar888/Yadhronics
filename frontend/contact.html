@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — YADHRONICS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i class="fas fa-microchip"></i></span>
+        <span class="brand-text">YADH<span>RONICS</span></span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="courses.html">Courses</a>
+        <a href="projects.html">Projects</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-outline nav-cta">Get a Quote</a>
+        <a href="login.html" id="admin-login-btn" class="login-btn"><i class="fas fa-lock"></i> Login</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><i class="fas fa-envelope"></i> We respond within 24 hours</span>
+        <h1>Get in touch</h1>
+        <p>Tell us about your project, course enquiry, or bulk kit requirement. We’ll get back to you with a clear next step.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="form-card">
+            <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; margin-bottom:6px;">Send an enquiry</h2>
+            <p style="color:var(--muted); font-size:0.86rem; margin-bottom:22px;">All details go directly to our team.</p>
+            <form id="contact-form" novalidate>
+              <div class="field">
+                <label for="name">Full name *</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address *</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 …">
+              </div>
+              <div class="field">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" placeholder="Tell us what you need…" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Enquiry</button>
+              <div id="form-status" class="form-status"></div>
+            </form>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:20px;">
+              <div class="card-icon"><i class="fas fa-envelope"></i></div>
+              <h3>Email</h3>
+              <p><a href="mailto:yadhronics.edukid@gmail.com" style="color:var(--primary);">yadhronics.edukid@gmail.com</a></p>
+            </div>
+            <div class="card" style="margin-bottom:20px;">
+              <div class="card-icon"><i class="fas fa-location-dot"></i></div>
+              <h3>Address</h3>
+              <p>22/54, Narayanaswamy layout,<br>Ondipudhur, Coimbatore – 641 005</p>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-clock"></i></div>
+              <h3>Response time</h3>
+              <p>We typically respond within 24 hours on working days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><i class="fas fa-microchip"></i></span>
+          <span class="brand-text">YADH<span>RONICS</span></span>
+        </a>
+        <p>Engineering project development, skill training, and electronics product development for students, startups, and industry.</p>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Project Development</a></li>
+          <li><a href="courses.html">Skill Courses</a></li>
+          <li><a href="services.html">R&amp;D Support</a></li>
+          <li><a href="products.html">DIY Kits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:yadhronics.edukid@gmail.com">yadhronics.edukid@gmail.com</a></li>
+          <li>22/54, Narayanaswamy layout,<br>Ondipudhur, Coimbatore – 641 005</li>
+          <li>+91 (enquiry line)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> YADHRONICS. All rights reserved.</p>
+      <p>Coimbatore, Tamil Nadu, India</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

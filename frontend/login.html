@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — YADHRONICS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 30px 20px;
+      background:
+        radial-gradient(600px 300px at 80% 20%, rgba(0,212,255,0.12), transparent 60%),
+        var(--bg);
+    }
+    .login-card {
+      width: min(100%, 420px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+    }
+    .login-card .brand { justify-content: center; margin-bottom: 22px; }
+    .login-card h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; text-align: center; margin-bottom: 8px; }
+    .login-card p.sub { text-align: center; color: var(--muted); font-size: 0.86rem; margin-bottom: 26px; }
+    .login-error { color: #f87171; font-size: 0.82rem; min-height: 20px; margin-bottom: 10px; text-align: center; }
+    .login-card .btn { width: 100%; }
+    .back-link { display: block; text-align: center; margin-top: 18px; font-size: 0.82rem; color: var(--muted); }
+    .back-link:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i class="fas fa-microchip"></i></span>
+        <span class="brand-text">YADH<span>RONICS</span></span>
+      </a>
+      <h1>Admin Login</h1>
+      <p class="sub">Sign in to edit website pages directly from the browser.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@yadhronics.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <div id="login-error" class="login-error"></div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <a class="back-link" href="index.html"><i class="fas fa-arrow-left"></i> Back to website</a>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

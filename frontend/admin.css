@@ -1,0 +1,254 @@
+.hidden { display: none !important; }
+
+/* ---------- Admin toolbar ---------- */
+.admin-toolbar {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid rgba(0,212,255,0.35);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: #e8eefb;
+  flex-wrap: wrap;
+}
+
+.admin-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #00d4ff;
+  font-weight: 700;
+  padding-right: 6px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+.admin-toolbar select,
+.admin-toolbar button {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: #e8eefb;
+  font-size: 0.76rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-toolbar select option { background: #0f172a; }
+
+.admin-toolbar button:hover:not(:disabled) {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.admin-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Editor overlay ---------- */
+.editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #0b1220;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform .28s ease;
+}
+
+.editor-overlay.open { transform: translateY(0); }
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  flex-wrap: wrap;
+}
+
+.editor-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e8eefb;
+}
+
+.editor-title i { color: #00d4ff; }
+
+.editor-actions { display: flex; gap: 8px; }
+
+.editor-actions button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: #e8eefb;
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.editor-actions .btn-save {
+  background: linear-gradient(135deg, #00d4ff, #4d7cff);
+  color: #041019;
+  border: none;
+  font-weight: 700;
+}
+
+.editor-actions .btn-save.dirty {
+  background: linear-gradient(135deg, #ff8a00, #ffb347);
+  color: #1a0f00;
+}
+
+.editor-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.editor-split {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.editor-preview-pane,
+.editor-code-pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.editor-preview-pane { border-right: 1px solid rgba(255,255,255,0.1); }
+
+.pane-label {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  color: #93a4c3;
+  background: #0d1526;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pane-label i { color: #00d4ff; }
+
+#editor-preview-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+#editor-codemirror {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#editor-codemirror .CodeMirror {
+  height: 100%;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 13px;
+}
+
+/* Toast */
+.editor-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 10020;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #e8eefb;
+  font-size: 0.84rem;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+  opacity: 0;
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+
+.editor-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.editor-toast.success { border-color: #4ade80; color: #4ade80; }
+.editor-toast.error { border-color: #f87171; color: #f87171; }
+
+/* ---------- Responsive editor ---------- */
+@media (max-width: 900px) {
+  .editor-split { flex-direction: column; }
+  .editor-preview-pane { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .editor-preview-pane,
+  .editor-code-pane { flex: 1 1 50%; }
+  #editor-preview-frame { min-height: 260px; }
+}
+
+@media (max-width: 640px) {
+  .admin-toolbar {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    justify-content: center;
+  }
+  .admin-label { border-right: none; }
+  .editor-header { padding: 8px 10px; }
+  .editor-actions { width: 100%; }
+  .editor-actions button { flex: 1; }
+}
+/* ---------- Selected HTML range highlight in CodeMirror ---------- */
+.yadhron-code-highlight {
+  background: rgba(0, 212, 255, 0.35) !important;
+  border-bottom: 2px solid #00d4ff;
+  border-radius: 2px;
+}
+
+.yadhron-code-line {
+  background: rgba(0, 212, 255, 0.08) !important;
+}
+
+/* Make CodeMirror selection clearly visible even when unfocused */
+.CodeMirror-selected {
+  background: rgba(0, 212, 255, 0.35) !important;
+}
+
+.CodeMirror-focused .CodeMirror-selected {
+  background: rgba(0, 212, 255, 0.45) !important;
+}
+/* ---------- CodeMirror selection (visible even when focus is in preview) ---------- */
+.CodeMirror-selected {
+  background: rgba(0, 212, 255, 0.35) !important;
+}
+.CodeMirror-focused .CodeMirror-selected {
+  background: rgba(0, 212, 255, 0.45) !important;
+}
+.CodeMirror-activeline-background {
+  background: rgba(0, 212, 255, 0.08) !important;
+}
+
+/* ---------- Highlight in the live preview / live site ---------- */
+.yadhron-selected {
+  outline: 3px solid #00d4ff !important;
+  outline-offset: 2px !important;
+}
